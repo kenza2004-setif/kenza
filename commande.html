@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Commander - Yasmine</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="promo">Votre commande nous parvient directement, on vous rappelle pour confirmer</div>
+<header><div class="logo">YASMINE BEAUTE</div><nav><a href="index.html">Accueil</a><a href="produits.html">Produits</a><a href="chirurgie.html">Chirurgie</a><a href="apropos.html">A Propos</a><a href="commande.html" class="active">Commander</a></nav></header>
+<section class="hero"><h1>Commander</h1><p>Remplissez le formulaire, on vous rappelle pour confirmer</p></section>
+<div class="form-box">
+<form onsubmit="commander(event)">
+<label>Nom et Prenom *</label><input id="nom" required placeholder="Ex : Meriem Ben Aissa">
+<label>Numero de telephone *</label><input id="tel" required placeholder="0550 00 00 00">
+<label>Wilaya</label><select id="wilaya"><option>Setif</option><option>Alger</option><option>Oran</option><option>Constantine</option><option>Autre wilaya...</option></select>
+<label>Que voulez-vous commander ? *</label><select id="prod"><option>Serum Eclat - 2 500 DA</option><option>Creme Hydratante - 3 000 DA</option><option>Masque Purifiant - 2 200 DA</option><option>Creme Corps - 2 800 DA</option><option>Serum Cheveux - 2 200 DA</option><option>Botox - 8 000 DA</option><option>Filler - 12 000 DA</option><option>Laser - 5 000 DA</option></select>
+<label>Quantite</label><input type="number" value="1" min="1">
+<label>Adresse complete</label><textarea placeholder="Quartier, commune..."></textarea>
+<button class="btn" style="width:100%;padding:14px;font-size:16px;">Confirmer la commande</button>
+</form>
+<p id="msg" style="text-align:center;margin-top:12px;color:green;font-weight:700;"></p>
+<button id="waBtn" class="btn" style="width:100%;background:#25D366;display:none;margin-top:10px;">Continuer sur WhatsApp</button>
+</div>
+<script>
+function commander(e){e.preventDefault();let n=document.getElementById('nom').value,t=document.getElementById('tel').value,w=document.getElementById('wilaya').value,p=document.getElementById('prod').value;document.getElementById('msg').innerText="Merci "+n+" ! Votre commande est recue";let btn=document.getElementById('waBtn');btn.style.display='block';btn.onclick=()=>{let msg=Bonjour, je veux commander : ${p} - Nom : ${n} - Tel : ${t} - Wilaya : ${w};window.open(https://wa.me/213550000000?text=${encodeURIComponent(msg)})}}
+</script>
+</body></html>
